@@ -1,102 +1,231 @@
-🎬 Movie Recommendation System | Content-Based Filtering with TF-IDF & Cosine Similarity
+# 🎬 Movie Recommendation System
 
-A machine learning project that recommends movies to users based on genre similarity using Natural Language Processing (NLP) and Content-Based Filtering. Built with Python, Pandas, Scikit-learn, and Matplotlib, this project performs end-to-end data analysis, visualization, and recommendation generation on the MovieLens dataset.
+> **A Content-Based Movie Recommendation System built with Python and Scikit-learn using TF-IDF Vectorization and Cosine Similarity to recommend similar movies.**
 
+---
 
-📌 Project Overview
+## 📖 Project Overview
 
-This project analyzes a dataset of 10,000+ movies and 100,000+ user ratings to build a movie recommendation engine. It uses TF-IDF Vectorization on movie genres and computes Cosine Similarity to recommend movies most similar to a given title. The project also includes exploratory data analysis (EDA) with word clouds and bar charts to visualize genre trends and top-rated movies.
+This project is a **Content-Based Movie Recommendation System** developed using **Python** and **Scikit-learn**. The system recommends movies similar to a user's selected movie by analyzing movie information and measuring similarity using **TF-IDF (Term Frequency–Inverse Document Frequency)** and **Cosine Similarity**.
 
+The project demonstrates the fundamentals of recommendation systems, text feature extraction, and similarity-based machine learning techniques.
 
-🚀 Key Features
+---
 
+## ✨ Features
 
-Data Cleaning & Preprocessing of movies and ratings datasets using Pandas
-Exploratory Data Analysis (EDA) with genre and title word clouds
-Data Visualization of top 20 highest-rated and most-rated movies using Matplotlib
-Feature Engineering with TF-IDF Vectorization on movie genres
-Content-Based Recommendation Engine using Cosine Similarity (Scikit-learn)
-User-Item Rating Matrix creation via Pandas pivot tables
-Generates Top 20 similar movie recommendations for any given movie title
+- 📂 Load movie and rating datasets
+- 🧹 Preprocess movie data
+- 🔍 Extract movie features for comparison
+- 📝 Convert text into numerical vectors using TF-IDF
+- 📐 Calculate similarity using Cosine Similarity
+- 🎯 Recommend the Top 5 similar movies
+- 📊 Simple and easy-to-understand implementation
 
+---
 
+## 🛠️ Tech Stack
 
-🛠️ Tech Stack & Tools
+| Technology | Purpose |
+|------------|---------|
+| **Python** | Programming Language |
+| **Pandas** | Data Loading & Preprocessing |
+| **NumPy** | Numerical Operations |
+| **Scikit-learn** | TF-IDF Vectorization & Cosine Similarity |
+| **Jupyter Notebook** | Development Environment |
+| **CSV** | Dataset Storage |
 
-CategoryTechnologiesLanguagePythonData AnalysisPandas, NumPyMachine LearningScikit-learn (TF-IDF Vectorizer, Cosine Similarity / Linear Kernel)Data VisualizationMatplotlib, WordCloudEnvironmentJupyter Notebook / Google Colab
+---
 
+## 📁 Project Structure
 
-📂 Dataset
+```text
+Movie-Recommendation-System/
+│
+├── Movie_rcm.ipynb      # Main Notebook
+├── movies.csv           # Movie Dataset
+├── ratings.csv          # Ratings Dataset
+├── README.md            # Project Documentation
+```
 
-The project uses the MovieLens dataset, consisting of:
+---
 
+## 🔄 Workflow
 
-movies.csv - 10,329 movies with movieId, title, and genres
-ratings.csv - 105,339 user ratings with userId, movieId, rating, and timestamp
+```text
+Movies Dataset
+      │
+      ▼
+Load Dataset using Pandas
+      │
+      ▼
+Data Preprocessing
+      │
+      ▼
+Feature Selection
+      │
+      ▼
+TF-IDF Vectorization
+      │
+      ▼
+Cosine Similarity Calculation
+      │
+      ▼
+Top 5 Movie Recommendations
+```
 
+---
 
+## ⚙️ How It Works
 
-📊 Project Workflow
+### Step 1 – Load Data
+The **movies.csv** and **ratings.csv** datasets are loaded into Pandas DataFrames.
 
+### Step 2 – Data Preprocessing
+Movie information is cleaned and prepared for feature extraction.
 
-Data Loading & Inspection - Load and explore movies and ratings datasets
-Exploratory Data Analysis -  Generate word clouds for genres and titles; visualize top 20 movies by total rating and rating count
-Data Merging -bMerge ratings and movies datasets on movieId
-Feature Extraction -  Apply TF-IDF vectorization to the genres column
-Similarity Computation - Compute pairwise cosine similarity between movies
-Recommendation Function - Return the top 20 most similar movies for a given title
+### Step 3 – TF-IDF Vectorization
+Movie text is transformed into numerical vectors using **TF-IDF**.
 
+### Step 4 – Cosine Similarity
+The similarity between movies is calculated using **Cosine Similarity**.
 
+### Step 5 – Recommendation
+When a user enters a movie title, the system identifies the most similar movies based on similarity scores and returns the **Top 5 recommendations**.
 
-💻 Installation
+---
 
-bashgit clone https://github.com/<your-username>/movie-recommendation-system.git
-cd movie-recommendation-system
-pip install -r requirements.txt
+## 📊 Dataset
 
-requirements.txt
+This project uses the **MovieLens Dataset**.
 
-pandas
-matplotlib
-wordcloud
-scikit-learn
+### Files
 
+### 📄 movies.csv
 
-▶️ Usage
+Contains:
 
-pythonfrom recommendation import recommendations
+- Movie ID
+- Movie Title
+- Genres
 
-# Get top 20 movies similar to a given title
-recommendations('Minions (2015)')
+### 📄 ratings.csv
 
-Sample Output:
+Contains:
 
-0    A Bug's Life (1998)
-1    Ice Age (2002)
-2    Finding Nemo (2003)
-3    Madagascar (2005)
-4    Rio (2011)
-...
+- User ID
+- Movie ID
+- Rating
+- Timestamp
 
+### Dataset Statistics
 
-📈 Results
+| Metric | Value |
+|--------|-------|
+| Movies | ~9,700 |
+| Ratings | ~100,000 |
+| Users | ~600 |
 
+**Source:** MovieLens Dataset (GroupLens Research)
 
-Successfully generated content-based recommendations with high genre relevance
-Identified Shawshank Redemption, Pulp Fiction, and Forrest Gump as top-rated movies by cumulative rating
-Visualized genre and title trends across the entire dataset using word clouds
+---
 
+## 📝 Example Output
 
+### 🎯 User Input
 
-🧠 Skills Demonstrated
+```text
+Movie Name:
+Batman Begins
+```
 
-Python Machine Learning Natural Language Processing (NLP) Data Analysis Data Visualization Feature Engineering TF-IDF Cosine Similarity Recommendation Systems Pandas Scikit-learn Exploratory Data Analysis (EDA) Jupyter Notebook
+### 🎬 Recommended Movies
 
+```text
+1. The Dark Knight
+2. Batman
+3. Batman Returns
+4. Batman Forever
+5. Batman v Superman: Dawn of Justice
+```
 
-🔮 Future Improvements
+> **Note:** Recommendations may vary depending on the dataset version and preprocessing steps.
 
+---
 
-Implement Collaborative Filtering using the user-item rating matrix
-Build a Hybrid Recommendation System combining content-based and collaborative filtering
-Deploy the model as a web app using Flask/Streamlit
-Add evaluation metrics (precision@k, recall@k) to measure recommendation quality
+## 🚀 Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/Movie-Recommendation-System.git
+```
+
+### Navigate to the Project Folder
+
+```bash
+cd Movie-Recommendation-System
+```
+
+### Install Dependencies
+
+```bash
+pip install pandas numpy scikit-learn notebook
+```
+
+### Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open **Movie_rcm.ipynb** and run all cells.
+
+---
+
+## 💡 Challenges & Learnings
+
+### Challenges
+
+- Understanding TF-IDF for text representation
+- Selecting relevant movie features
+- Excluding the selected movie from recommendations
+- Interpreting similarity scores effectively
+
+### Learnings
+
+- Data preprocessing using Pandas
+- Text feature extraction with TF-IDF
+- Similarity measurement using Cosine Similarity
+- Building a Content-Based Recommendation System
+- Working with real-world datasets using Python and Scikit-learn
+
+---
+
+## 🚀 Future Improvements
+
+- 🌐 Build a web application using Streamlit or Flask
+- 🖼️ Display movie posters using the TMDB API
+- 👤 Add user authentication
+- 🤝 Develop a Hybrid Recommendation System
+- 📈 Improve recommendations using ratings and additional metadata
+
+---
+
+## 👨‍💻 Author
+
+**Nithish Kumar S**
+
+**Aspiring Data Analyst**
+
+### Skills
+
+`Python` • `SQL` • `Machine Learning` • `Power BI` • `Excel`
+
+---
+
+## ⭐ Support
+
+If you found this project helpful, please consider **starring ⭐ the repository**.
+
+Your support helps others discover the project!
